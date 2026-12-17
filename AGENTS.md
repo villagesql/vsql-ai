@@ -76,9 +76,9 @@ needs the `VSQL_AI_USER` privilege unless `vsql_ai.require_privilege` is OFF.
 - Variable naming: lowercase with underscores (e.g., `provider_name`)
 - Provider pattern: Abstract `AIProvider` base class with concrete implementations
 
-## VillageSQL Extension Framework (VEF) Pattern — Protocol V5
+## VillageSQL Extension Framework (VEF) Pattern
 
-This extension uses the Protocol V5 stable SDK (`<villagesql/vsql.h>`), which needs VillageSQL 0.0.8 or later.
+This extension builds against the SDK's `include-dev/` headers (`<villagesql/vsql.h>`); the comment above `VSQL_USE_DEV_ABI` in `CMakeLists.txt` says why. Build it with the SDK of the server it will run on.
 
 ```cpp
 #include <villagesql/vsql.h>
