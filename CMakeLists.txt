@@ -22,11 +22,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Extension name
 set(EXTENSION_NAME "vsql_ai")
 
-# Find VillageSQL SDK. Builds against the default (stable, protocol 5) header
-# tree, which needs VillageSQL 0.0.8 or later. Protocol 5 has the utf8mb4
-# STRING-argument conversion and the on_init/on_deinit hooks this extension
-# uses. The keyring, sys_var and mysql_services headers it also uses ship in
-# the same tree but are preview capabilities, not part of the stable protocol.
+# Find VillageSQL SDK.
+# Build against include-dev, the headers of the server this SDK came from. The
+# default tree is a frozen snapshot, and a preview capability can move past it:
+# its sys_var descriptor is no longer the one a current server accepts, so
+# INSTALL EXTENSION fails with "no matching ABI version for capability
+# 'vsql::sys_var'".
+set(VSQL_USE_DEV_ABI ON)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 find_package(VillageSQL REQUIRED)
 
