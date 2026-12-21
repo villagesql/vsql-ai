@@ -1,0 +1,27 @@
+{
+  "name": "vsql_ai",
+  "label": "vsql_ai",
+  "version": "0.0.11",
+  "description": "AI and embedding functions for VillageSQL",
+  "maturity": "stable",
+  "license": "GPL-2.0",
+  "author": "VillageSQL Community",
+  "build_model": "cmake",
+  "abi_status": "dev",
+  "build_packages": {
+    "apt": [
+      "libssl-dev"
+    ],
+    "brew": [
+      "openssl@3"
+    ]
+  },
+  "runtime_packages": {
+    "apt": [
+      "libssl3t64"
+    ],
+    "brew": [
+      "openssl@3"
+    ]
+  }
+}
